@@ -9,10 +9,10 @@ an impure function into a pure function it becomes impure, which is correct.
 
 Every program has a set of pure and impure functions and the trick is to program them in a way that there
 is a clear separation between them. You want most of your logic to reside in the pure functions and the impure functions
-to handle the interaction with the outside world and to have an intermediate layer that allows both pure and impure functions to interact.
+to handle the interaction with the outside world and to have an intermediate (impure) layer that allows both pure and impure functions to interact.
 
-In the second part of the blog: https://blog.ploeh.dk/2017/02/02/dependency-rejection/
-Seeman provides a pure version of `tryAccept` that has no dependencies:
+For instance, in the second part of the series: https://blog.ploeh.dk/2017/02/02/dependency-rejection/
+Seeman provides a pure version of `tryAccept` that has no dependencies at all:
 
     let tryAcceptPure capacity reservations reservation =
         let reservedSeats = reservations |> List.sumBy (fun x -> x.Quantity)
@@ -20,7 +20,7 @@ Seeman provides a pure version of `tryAccept` that has no dependencies:
         then { reservation with IsAccepted = true } |> Some
         else None
 
-and then that intermediate layer that communicates pure with impure:
+and then shows that intermediate layer that communicates pure with impure:
 
     let tryAcceptComposition reservation =
         reservation.Date
@@ -41,11 +41,15 @@ Using FsDepend this would translate to this:
                 |> Option.map createReservation
     }
 
-So dependency injection should be used mostly for the impure functions and/or for that layer between pure and impure. 
-It can also be used with pure functions as long you only inject immutable values or other pure functions
-and never potentially impure functions.
+Here we have that clear separation between pure, impure and intermediate. 
+`tryAcceptPure` is pure, the DB functions are impure 
+and `tryAccceptD` and the other 'D' values form the intermediate layer.
 
-When `tryAcceptPure` is separated like in this case it also allows you to inject the function itself making the logic swappable:
+Dependency injection should be used mostly for that layer between pure and impure. 
+It can also be used with pure functions as long you only inject immutable values or other pure functions
+and never impure functions.
+
+When `tryAcceptPure` is separated like in this case it also allows you to inject the function itself making the main logic swappable:
 
     let tryAcceptPureD = Depend.depend3 <@ tryAcceptPure @>
 
