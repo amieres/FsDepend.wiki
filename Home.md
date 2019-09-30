@@ -108,6 +108,7 @@ So you add Dependency Injection:
         let! capacity           = capacityD
         let! readReservations   = readReservationsD
         let! createReservation  = createReservationD
+
         return
             fun reservation ->
                 let reservedSeats =
@@ -122,7 +123,7 @@ So you add Dependency Injection:
 
 This example demonstrates how to declare and reference the dependencies.
 
-### Definition
+### Define
 
 The line
 
@@ -136,7 +137,7 @@ the number of parameters the function takes, `depend0` means it is not a functio
 The capital `D` at the end is used to indicate that it is a `Depend` monad: `readReservationsD` is a dependency injection
 for `readReservations`. So `readReservationsD` is of type: `Depend<(string -> DateTimeOffset -> Reservation list)>`.
 
-### Reference
+### Retrieve
 
 To facilitate the use of dependencies there is a Computation Expression: **`...= Depend.depend {`**. The first section of `tryAcceptD` retrieves the actual dependent values using `let!` syntax:
 
@@ -155,7 +156,7 @@ the parameter goes here:
 
     return fun reservation -> ...
 
-### Injecting
+### Inject
 
 Finally, the line:
 
@@ -184,6 +185,7 @@ need to be aware of `connectionString` as that is a concern of `readReservations
         let! connectionString  = connectionStringD
         let! readReservations  = readReservationsD
         let! createReservation = createReservationD
+
         return (readReservations  connectionString)
               ,(createReservation connectionString)
     }
@@ -194,6 +196,7 @@ And refactor `tryAcceptD` this way:
         let! capacity           = capacityD
         let! readReservations2
            , createReservation2 = readCreateReservationsD
+
         return
             fun reservation ->
                 let reservedSeats =
