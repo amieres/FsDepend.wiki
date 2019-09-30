@@ -232,7 +232,7 @@ If we wanted to inject it then we could add the following:
 
     let readCreateReservationsDD = Depend.depend0 <@ readCreateReservationsD @>
 
-    let tryAccept8D = Depend.depend {
+    let tryAcceptD = Depend.depend {
         let! capacity                = capacityD
         let! readCreateReservationsD = readCreateReservationsDD
         let! readReservations2
@@ -251,7 +251,7 @@ by defining `readCreateReservationsDD` as a dependency of a dependency using `De
       (Some
          ("FSI_0004+CommonDefs+Globals.connectionString", "some connection string"),
        <fun:bindR@1813-9>)
-    NoMore <fun:tryAccept8D@2779-6>
+    NoMore <fun:tryAcceptD@2779-6>
 
 ## Generic functions
 
