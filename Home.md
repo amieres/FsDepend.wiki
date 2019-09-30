@@ -95,7 +95,7 @@ The line
 provides a definition for a replaceable 
 injection that uses by default the current definition of `DB.readReservations`. The last digit of `Depend.depend0` indicates 
 the number of parameters the function takes, `depend0` means it is not a function but a value, `depend1` a function with one parameter, 
-`depend2` takes 2, and so on, up to 5.
+`depend2` takes 2, and so on, up to 5. The Quotation Expression is used as a way to obtain the name of the function to be replaced.
 
 The capital `D` at the end is used to indicate that it is a `Depend` monad: `readReservationsD` is a dependency injection
 for `readReservations`. So `readReservationsD` is of type: `Depend<(string -> DateTimeOffset -> Reservation list)>`.
