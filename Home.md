@@ -116,6 +116,8 @@ the parameter goes here:
 
     return fun reservation -> ...
 
+### Injecting
+
 Finally, the line:
 
     let tryAccept = tryAcceptD |> Depend.resolver []
