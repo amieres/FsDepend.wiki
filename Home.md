@@ -52,7 +52,7 @@ The best way to explain how it works is with examples.
 Code examples taken from this excellent blog:
 https://blog.ploeh.dk/2017/01/30/partial-application-is-dependency-injection/
 
-Since this is going to be an evolving example. We start with  some common code required going forward:
+Since this is going to be an evolving example, we start with some common code required going forward:
 
     module CommonDefs =
         open System
@@ -91,7 +91,7 @@ The example revolves around a function called `tryAccept` :
             then DB.createReservation Globals.connectionString { reservation with IsAccepted = true } |> Some
             else None
 
-The first version `tryAccept0` does not use any dependency injection, it simply references directly the elements that precede it. In that sense the functionality is fully 'Hard Coded'. Testing can only be done by using the same hard-coded context.
+The first version `tryAccept0` does not use any dependency injection, it simply references directly the elements it needs. In that sense the functionality is fully 'Hard Coded'. Testing can only be done by using the same hard-coded context.
 
 This is how programming any piece of code normally starts. 
 You try to make the code work for a specific case you are trying to solve.
@@ -127,19 +127,21 @@ So you add Dependency Injection:
 
 This example demonstrates how to define and reference the dependencies.
 
-### Define
+### Define dependencies
 
 The line
 
     let readReservationsD   = Depend.depend2 <@ DB.readReservations  @>` 
     
 provides a definition for a replaceable 
-injection that uses by default the current definition of `DB.readReservations`. The last digit of `Depend.depend2` indicates 
+element that uses by default the current definition of `DB.readReservations`. The last digit of `Depend.depend2` indicates 
 the number of parameters the function takes, `depend0` means it is not a function but a value, `depend1` a function with one parameter, 
 `depend2` takes 2, and so on, up to 5. The Quotation Expression is used as a way to obtain the name of the function to be replaced.
 
-The capital `D` at the end is used to indicate that it is a `Depend` monad: `readReservationsD` is a dependency injection
-for `readReservations`. So `readReservationsD` is of type: `Depend<(string -> DateTimeOffset -> Reservation list)>`.
+The capital `D` at the end is used to indicate that it is a `Depend` monad: 
+
+- `readReservations` is of type: `string -> DateTimeOffset -> Reservation list`
+- `readReservationsD` is of type: `Depend<(string -> DateTimeOffset -> Reservation list)>`
 
 ### Reference/Retrieve
 
@@ -147,8 +149,7 @@ To facilitate the use of dependencies there is a Computation Expression: **`...=
 
     let! readReservations   = readReservationsD
 
-After retrieving all the dependencies we immediately return the function as a lambda with **`return fun reservation ->`**. In this 
-version of the example the returned lambda function is exactly like the original `tryAccept0` 
+After retrieving all the dependencies we immediately return the function as a lambda with **`return fun reservation ->`**. In this version of the example the returned lambda function is exactly like the original `tryAccept0` 
 except that it uses the retrieved values instead of the global ones (`readReservations` instead of  `DB.readReservations`).
 
 Notice that the input parameter to `tryAccept` (in this case `reservation`) go in the lambda function not `tryAcceptD`.
@@ -184,9 +185,9 @@ This way we can selectively replace dependencies, for instance:
 
 In the present example, the function `tryAccept` does not really
 need to be aware of `connectionString` as that is a concern of `readReservations` and 
-`createReservation`. Instead we can bake `connectionString` into the `DB.` functions in an intermediate step, like this:
+`createReservation`. To reflect that, we can bake `connectionString` into the `DB.` functions in an intermediate step, like this:
 
-    let readCreateReservationsD = Depend.depend {
+    let dbFunctionsD = Depend.depend {
         let! connectionString  = connectionStringD
         let! readReservations  = readReservationsD
         let! createReservation = createReservationD
@@ -200,7 +201,7 @@ And refactor `tryAcceptD` this way:
     let tryAcceptD = Depend.depend {
         let! capacity           = capacityD
         let! readReservations2
-           , createReservation2 = readCreateReservationsD
+           , createReservation2 = dbFunctionsD
 
         return
             fun reservation ->
@@ -211,7 +212,7 @@ And refactor `tryAcceptD` this way:
                 else None
     }
 
-Note: In `readCreateReservationsD` instead of a tuple, an anonymous record can also be used to return `readReservations` and 
+Note: In `dbFunctionsD` instead of a tuple, an anonymous record can also be used to return `readReservations` and 
 `createReservation` together.
 
 ### Printing the dependency list
@@ -226,28 +227,28 @@ produces the following output:
     FSI_0002+CommonDefs+Globals.connectionString       "some connection string"
     NoMore <fun:tryAcceptD@1241-4>
 
-One interesting thing to notice here is that even though `tryAcceptD` has `readCreateReservationsD` as a dependency this one does not show in the list. Instead its dependents show. That means that as defined `readCreateReservationsD` cannot be injected.
+One interesting thing to notice here is that even though `tryAcceptD` has `dbFunctionsD` as a dependency this one does not show in the list. Instead its dependents show. That means that as defined, `dbFunctionsD` cannot itself be injected.
 
 If we wanted to inject it then we could add the following:
 
-    let readCreateReservationsDD = Depend.depend0 <@ readCreateReservationsD @>
+    let dbFunctionsDD = Depend.depend0 <@ dbFunctionsD @>
 
     let tryAcceptD = Depend.depend {
-        let! capacity                = capacityD
-        let! readCreateReservationsD = readCreateReservationsDD
+        let! capacity             = capacityD
+        let! dbFunctionsD         = dbFunctionsDD
         let! readReservations2
-           , createReservation2      = readCreateReservationsD
+           , createReservation2   = dbFunctionsD
         return
         ...
            
-by defining `readCreateReservationsDD` (with double 'D') as a dependency of a dependency using `Depend.depend0` it allows us to also replace 
-`readCreateReservationsD`. Not when we print the dependencies it shows:
+by defining `dbFunctionsDD` (with double 'D') as a dependency of a dependency (using `Depend.depend0`) it allows 
+us to also replace `dbFunctionsD`. Now when we print the dependencies it shows:
 
     FSI_0004+CommonDefs+DB.createReservation           <fun:getName2@1776-1>
     FSI_0004+CommonDefs+DB.readReservations            <fun:getName2@1776-1>
     FSI_0004+CommonDefs+Globals.capacity               100
     FSI_0004+CommonDefs+Globals.connectionString       "some connection string"
-    FSI_0004+DependWay.readCreateReservationsD         Dependency
+    FSI_0004+Example.dbFunctionsD         Dependency
       (Some
          ("FSI_0004+CommonDefs+Globals.connectionString", "some connection string"),
        <fun:bindR@1813-9>)
