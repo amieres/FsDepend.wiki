@@ -5,7 +5,7 @@ https://blog.ploeh.dk/2017/01/30/partial-application-is-dependency-injection/
 https://blog.ploeh.dk/2017/02/02/dependency-rejection/
 
 He concludes that DI is not functional, because when you inject 
-an impure function into a pure function it becomes impure, which is correct.
+an impure function into a pure function it becomes impure, which is correct. Then again, it depends on whether the injected functions are impure or not.
 
 Every program has a set of pure and impure functions and the trick is to program them in a way that there
 is a clear separation between them. You want most of your logic to reside in the pure functions and the impure functions
@@ -20,7 +20,7 @@ Seeman provides a pure version of `tryAccept` that has no dependencies at all:
         then { reservation with IsAccepted = true } |> Some
         else None
 
-and then shows that intermediate layer that communicates pure with impure:
+and then shows the intermediate layer that communicates pure with impure:
 
     let tryAcceptComposition reservation =
         reservation.Date
@@ -28,7 +28,7 @@ and then shows that intermediate layer that communicates pure with impure:
         |> flip (tryAccept 10) reservation
         |> Option.map (DB.createReservation connectionString)
 
-Using FsDepend this would translate to this:
+Using FsDepend this intermediate layer translates to this:
 
     let tryAcceptD = Depend.depend {
         let! capacity           = capacityD
