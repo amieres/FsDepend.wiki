@@ -240,7 +240,7 @@ If we wanted to inject it then we could add the following:
         return
         ...
            
-by defining `readCreateReservationsDD` as a dependency of a dependency using `Depend.depend0` it allows us to also replace 
+by defining `readCreateReservationsDD` (with double 'D') as a dependency of a dependency using `Depend.depend0` it allows us to also replace 
 `readCreateReservationsD`. Not when we print the dependencies it shows:
 
     FSI_0004+CommonDefs+DB.createReservation           <fun:getName2@1776-1>
