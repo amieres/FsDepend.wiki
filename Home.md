@@ -127,7 +127,7 @@ The line
     let readReservationsD   = Depend.depend2 <@ DB.readReservations  @>` 
     
 provides a definition for a replaceable 
-injection that uses by default the current definition of `DB.readReservations`. The last digit of `Depend.depend0` indicates 
+injection that uses by default the current definition of `DB.readReservations`. The last digit of `Depend.depend2` indicates 
 the number of parameters the function takes, `depend0` means it is not a function but a value, `depend1` a function with one parameter, 
 `depend2` takes 2, and so on, up to 5. The Quotation Expression is used as a way to obtain the name of the function to be replaced.
 
