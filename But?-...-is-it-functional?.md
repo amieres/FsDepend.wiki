@@ -5,9 +5,9 @@ https://blog.ploeh.dk/2017/01/30/partial-application-is-dependency-injection/
 https://blog.ploeh.dk/2017/02/02/dependency-rejection/
 
 He concludes that DI is not functional, because when you inject 
-an impure function into a pure function it becomes impure, and I agree.
+an impure function into a pure function it becomes impure, which is correct.
 
-So every program has a set of pure and impure functions and the trick is to program them in a way that there
+Every program has a set of pure and impure functions and the trick is to program them in a way that there
 is a clear separation between them. You want most of your logic to reside in the pure functions and the impure functions
 to handle the interaction with the outside impure world and an intermediate layer that calls both pure and impure functions.
 
