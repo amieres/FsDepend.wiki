@@ -122,6 +122,8 @@ So you add Dependency Injection:
 
 This example demonstrates how to declare and reference the dependencies.
 
+### Definition
+
 The line
 
     let readReservationsD   = Depend.depend2 <@ DB.readReservations  @>` 
@@ -133,6 +135,8 @@ the number of parameters the function takes, `depend0` means it is not a functio
 
 The capital `D` at the end is used to indicate that it is a `Depend` monad: `readReservationsD` is a dependency injection
 for `readReservations`. So `readReservationsD` is of type: `Depend<(string -> DateTimeOffset -> Reservation list)>`.
+
+### Reference
 
 To facilitate the use of dependencies there is a Computation Expression: **`...= Depend.depend {`**. The first section of `tryAcceptD` retrieves the actual dependent values using `let!` syntax:
 
