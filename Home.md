@@ -166,7 +166,7 @@ the parameter goes here:
     return fun reservation -> ...
 
 
-### Inject
+### Selective Injection
 
 Finally, the line:
 
