@@ -3,13 +3,43 @@ Functional Dependency Injection for FSharp
 
 This module provides a novel approach to dependency injection in F#.
 
-Among its features:
-- Simple explicit code injection
-- Automatic multilevel code injection
-- Partial localized code injection
-- Selective injection
-- Capacity to print out injected code
-- A natural way to coding with reduced refactoring
+## Getting started
+
+Simply copy the code in Depend.fs into your project.
+
+Define injectable entries like this:
+
+    let connectionStringD   = Depend.depend0 <@ Globals.connectionString  @>
+    let capacityD           = Depend.depend0 <@ Globals.capacity          @>
+    let readReservationsD   = Depend.depend2 <@ DB.readReservations       @>
+    let createReservationD  = Depend.depend2 <@ DB.createReservation      @>
+
+Reference them in your functions like this:
+
+    let myFunctionD = Depend.depend {
+        let! connectionString   = connectionStringD
+        let! capacity           = capacityD
+        let! readReservations   = readReservationsD
+        let! createReservation  = createReservationD
+
+return your function like this (not a real example):
+
+        return fun param1 param2 -> 
+                   if readReservations connectionString param1 < capacity then Some(createReservation param2) else None
+    }
+
+Inject the require code like this:
+
+    let myFunction = 
+        myFunctionD 
+        |> Depend.resolver 
+            [   Depend.replace0 <@ Globals.capacity    @> 50 
+                Depend.replace2 <@ DB.readReservations @> readReservationsMock ]
+
+This step needs to be done only once with the topmost function, not for each function.
+Invoke it like this:
+
+    myFunction p1 p2
 
 ## Usage Example
 The best way to explain how it works is with examples. 
