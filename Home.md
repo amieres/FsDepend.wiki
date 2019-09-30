@@ -39,6 +39,7 @@ Inject the require code like this:
                 Depend.replace2 <@ DB.readReservations @> readReservationsMock ]
 
 This step needs to be done only once with the topmost function, not for each function.
+
 Invoke it like this:
 
     myFunction p1 p2
