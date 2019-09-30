@@ -14,6 +14,8 @@ Define injectable entries like this:
     let readReservationsD   = Depend.depend2 <@ DB.readReservations       @>
     let createReservationD  = Depend.depend2 <@ DB.createReservation      @>
 
+Match the number of parameters in your function with the last digit in `Depend.depend#`.
+
 Reference them in your functions like this:
 
     let myFunctionD = Depend.depend {
@@ -47,7 +49,7 @@ Invoke it like this:
 
 ## Usage Example
 The best way to explain how it works is with examples. 
-(Code examples taken from this excellent blog:
+Code examples taken from this excellent blog:
 https://blog.ploeh.dk/2017/01/30/partial-application-is-dependency-injection/
 
 Since this is going to be an evolving example. We start with  some common code required going forward:
@@ -71,11 +73,13 @@ Since this is going to be an evolving example. We start with  some common code r
             // string -> Reservation -> int
             let createReservation (connectionString:string) (reservation:Reservation) : int = failwith "Not implemented"
 
-### First code version: Everything hardcoded.
+The example deals with the creation of a reservation system, and so we have a `Reservation` type, some global values that represent the context, like connection string and capacity, and a pair of external functions that connect to a database to retrieve and store reservations. These are going to be the dependencies.
 
-The example deals with the creation of a reservation system and evolves around one function called `tryAccept` :
+### First version: Everything hardcoded.
 
-    module PartialApplicationIsDependencyInjection =
+The example revolves around a function called `tryAccept` :
+
+    module Example =
         open System
         open CommonDefs
 
@@ -87,10 +91,10 @@ The example deals with the creation of a reservation system and evolves around o
             then DB.createReservation Globals.connectionString { reservation with IsAccepted = true } |> Some
             else None
 
-The first version `tryAccept0` does not use any dependency injection, it simply uses the code that is above it. In that sense the functionality is fully 'Hard Coded'. Testing can only be done by using the same hard-coded context.
+The first version `tryAccept0` does not use any dependency injection, it simply references directly the elements that precede it. In that sense the functionality is fully 'Hard Coded'. Testing can only be done by using the same hard-coded context.
 
-This is how programming normally starts. 
-You try to make the code work for the specific case you are trying to solve.
+This is how programming any piece of code normally starts. 
+You try to make the code work for a specific case you are trying to solve.
 Later on you make the code more generic and testable by, among other things...
 
 ## Second version: adding Dependency Injection
@@ -121,7 +125,7 @@ So you add Dependency Injection:
     // Reservation -> int option
     let tryAccept = tryAcceptD |> Depend.resolver []
 
-This example demonstrates how to declare and reference the dependencies.
+This example demonstrates how to define and reference the dependencies.
 
 ### Define
 
@@ -137,7 +141,7 @@ the number of parameters the function takes, `depend0` means it is not a functio
 The capital `D` at the end is used to indicate that it is a `Depend` monad: `readReservationsD` is a dependency injection
 for `readReservations`. So `readReservationsD` is of type: `Depend<(string -> DateTimeOffset -> Reservation list)>`.
 
-### Retrieve
+### Reference/Retrieve
 
 To facilitate the use of dependencies there is a Computation Expression: **`...= Depend.depend {`**. The first section of `tryAcceptD` retrieves the actual dependent values using `let!` syntax:
 
@@ -155,6 +159,7 @@ That is, instead of putting `resevation` here:
 the parameter goes here:
 
     return fun reservation -> ...
+
 
 ### Inject
 
@@ -247,6 +252,7 @@ by defining `readCreateReservationsDD` as a dependency of a dependency using `De
          ("FSI_0004+CommonDefs+Globals.connectionString", "some connection string"),
        <fun:bindR@1813-9>)
     NoMore <fun:tryAccept8D@2779-6>
+
 ## Generic functions
 
 Generic functions cannot be used directly, for instance, the following code causes an error:
