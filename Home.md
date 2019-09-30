@@ -149,7 +149,7 @@ To facilitate the use of dependencies there is a Computation Expression: **`...=
 
     let! readReservations   = readReservationsD
 
-## Return lambda function
+### Return lambda function
 
 After retrieving all the dependencies we immediately return the function as a lambda with **`return fun reservation ->`**. In this version of the example the returned lambda function is exactly like the original `tryAccept0` 
 except that it uses the retrieved values instead of the global ones (`readReservations` instead of  `DB.readReservations`).
