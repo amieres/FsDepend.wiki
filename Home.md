@@ -166,7 +166,7 @@ The input list are for the dependencies to be injected, when it is empty the def
 
 This way we can selectively replace dependencies, for instance:
 
-    let readReservationsMock connStr date = [ { ... } ]
+    let readReservationsMock connStr date =  ... 
 
     let tryAccept = // Reservation -> int option
         tryAcceptD 
