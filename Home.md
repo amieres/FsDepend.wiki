@@ -200,15 +200,15 @@ And refactor `tryAcceptD` this way:
 
     let tryAcceptD = Depend.depend {
         let! capacity           = capacityD
-        let! readReservations2
-           , createReservation2 = dbFunctionsD
+        let! readReservations
+           , createReservation  = dbFunctionsD
 
         return
             fun reservation ->
                 let reservedSeats =
-                    readReservations2 reservation.Date |> List.sumBy (fun x -> x.Quantity)
+                    readReservations reservation.Date |> List.sumBy (fun x -> x.Quantity)
                 if reservedSeats + reservation.Quantity <= capacity
-                then createReservation2 { reservation with IsAccepted = true } |> Some
+                then createReservation { reservation with IsAccepted = true } |> Some
                 else None
     }
 
