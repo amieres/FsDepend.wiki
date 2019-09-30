@@ -46,7 +46,7 @@ Here we have that clear separation between pure, impure and intermediate.
 and `tryAccceptD` and the other 'D' values form the intermediate layer.
 
 Dependency injection should be used mostly for that layer between pure and impure. 
-It can also be used with pure functions as long you only inject immutable values or other pure functions
+It can also be used with pure functions as long as you only inject immutable values or other pure functions
 and never impure functions.
 
 When `tryAcceptPure` is separated like in this case it also allows you to inject the function itself making the main logic swappable:
