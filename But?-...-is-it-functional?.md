@@ -1,6 +1,6 @@
 # Is Dependency Injection functional?
 
-The example that I am using comes from Mark Seeman's blog entry:
+The example that I am using comes from Mark Seeman's blog entries:
 https://blog.ploeh.dk/2017/01/30/partial-application-is-dependency-injection/
 https://blog.ploeh.dk/2017/02/02/dependency-rejection/
 
