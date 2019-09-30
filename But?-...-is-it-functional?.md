@@ -2,6 +2,7 @@
 
 The example that I am using comes from Mark Seeman's blog entry:
 https://blog.ploeh.dk/2017/01/30/partial-application-is-dependency-injection/
+https://blog.ploeh.dk/2017/02/02/dependency-rejection/
 
 He concludes that DI is not functional, because when you inject 
 an impure function into a pure function it becomes impure, and I agree.
