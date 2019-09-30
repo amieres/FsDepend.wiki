@@ -37,7 +37,7 @@ Using FsDepend this would translate to this:
         return
             fun reservation ->
                 readReservations reservation.Date
-                |> swap (tryAcceptPure capacity) reservation
+                |> flip (tryAcceptPure capacity) reservation
                 |> Option.map createReservation
     }
 
@@ -57,7 +57,7 @@ When `tryAcceptPure` is separated like in this case it also allows you to inject
         return
             fun reservation ->
                 readReservations reservation.Date
-                |> swap (tryAcceptPure capacity) reservation
+                |> flip (tryAcceptPure capacity) reservation
                 |> Option.map createReservation
     }
 
