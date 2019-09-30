@@ -22,10 +22,12 @@ Reference them in your functions like this:
         let! readReservations   = readReservationsD
         let! createReservation  = createReservationD
 
-return your function like this (not a real example):
+return your function like this:
 
         return fun param1 param2 -> 
-                   if readReservations connectionString param1 < capacity then Some(createReservation param2) else None
+                   if readReservations connectionString param1 < capacity 
+                   then Some(createReservation param2) 
+                   else None
     }
 
 Inject the require code like this:
