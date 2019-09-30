@@ -33,7 +33,7 @@ return your function like this:
                  else None
     }
 
-Inject the require code like this:
+Inject the required code like this:
 
     let myFunction = 
         myFunctionD 
