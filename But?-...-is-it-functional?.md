@@ -41,7 +41,25 @@ Using FsDepend this would translate to this:
                 |> Option.map createReservation
     }
 
-So dependency injection should be used for impure functions or for that layer between pure and impure. 
-It can also be used with pure functions as long as long you only inject values or pure functions
-and not potentially impure functions.
+So dependency injection should be used mostly for the impure functions and/or for that layer between pure and impure. 
+It can also be used with pure functions as long you only inject immutable values or other pure functions
+and never potentially impure functions.
+
+When `tryAcceptPure` is separated like in this case it also allows you to inject the function itself making the logic swappable:
+
+    let tryAcceptPureD = Depend.depend3 <@ tryAcceptPure @>
+
+    let tryAcceptD = Depend.depend {
+        let! capacity           = capacityD
+        let! readReservations
+           , createReservation  = dbFunctionsD
+        let! tryAcceptPure      = tryAcceptPureD
+        return
+            fun reservation ->
+                readReservations reservation.Date
+                |> swap (tryAcceptPure capacity) reservation
+                |> Option.map createReservation
+    }
+
+
 
