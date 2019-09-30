@@ -24,10 +24,11 @@ Reference them in your functions like this:
 
 return your function like this:
 
-        return fun param1 param2 -> 
-                   if readReservations connectionString param1 < capacity 
-                   then Some(createReservation param2) 
-                   else None
+        return 
+            fun param1 param2 -> 
+                 if readReservations connectionString param1 < capacity 
+                 then Some(createReservation param2) 
+                 else None
     }
 
 Inject the require code like this:
@@ -38,7 +39,7 @@ Inject the require code like this:
             [   Depend.replace0 <@ Globals.capacity    @> 50 
                 Depend.replace2 <@ DB.readReservations @> readReservationsMock ]
 
-This step needs to be done only once with the topmost function, not for each function.
+This step needs to be done only once with the main function, not for each function.
 
 Invoke it like this:
 
