@@ -9,7 +9,7 @@ an impure function into a pure function it becomes impure, which is correct.
 
 Every program has a set of pure and impure functions and the trick is to program them in a way that there
 is a clear separation between them. You want most of your logic to reside in the pure functions and the impure functions
-to handle the interaction with the outside impure world and an intermediate layer that calls both pure and impure functions.
+to handle the interaction with the outside world and to have an intermediate layer that allows both pure and impure functions to interact.
 
 In the second part of the blog: https://blog.ploeh.dk/2017/02/02/dependency-rejection/
 Seeman provides a pure version of `tryAccept` that has no dependencies:
