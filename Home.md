@@ -43,7 +43,7 @@ Inject the required code like this:
 
 This step needs to be done only once with the main function, not for each function.
 
-Invoke it like this:
+Invoke your function as you would normally, like this:
 
     myFunction p1 p2
 
