@@ -17,10 +17,10 @@ A natural way to coding progression with reduced refactoring | yes | maybe | Thi
 
 There are some basic differences in how Reader monads are used.
 Although the use of `interface` is not strictly required as seen in example `ReaderComparison\Reservations1 - Simple Injection.fsx` 
-the result is too rigid to be practical, because it ties every function that uses the monad to an object that must implement all possible elements whether they are used or not.
+the result is too rigid to be practical, because it ties every function that uses the monad to an object that must implement all possible functionality whether it is used or not.
 
 Instead, the recommended way is using interfaces like demonstrated in `ReaderComparison\Reservation1a - Interface Injection.fsx` 
-which allow flexibility in the functionality that each Reader monad function uses:
+which allows more flexibility because the injected object only needs to implement those interfaces that are truly used:
 
     type IConnString = abstract Get        : string
     type ICapacity   = abstract Get        : int
@@ -32,7 +32,7 @@ which allow flexibility in the functionality that each Reader monad function use
     let readReservationsR   (inj:#IDbFuncs   ) = inj.ReadRsrv   
     let createReservationR  (inj:#IDbFuncs   ) = inj.CreateRsrv 
 
-Here is key to use the generic version of the interface: **`(inj:#IConnString)`** instead of **`(inj:IConnString)`** which would impide combining different interfaces.
+Here, is key to use the generic version of the interface: **`(inj:#IConnString)`** instead of **`(inj:IConnString)`** which would impide combining different interfaces.
 
 ## Declaring dependencies - FsDepend
 
