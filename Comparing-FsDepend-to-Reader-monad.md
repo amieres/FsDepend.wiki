@@ -9,7 +9,7 @@ Simple and explicit injection definitions with defaults | yes | no  | With Reade
 Fast: functions are fully resolved and ready to be used | yes | yes | This is because of the applicative style of `let! ... let! ... return fun p1 -> ...` which is required with FsDepend, but can also be used with Reader monad.
 Selective, multilevel, partial and localized code injection  | yes | partial | With Reader Monad multilevel injection is not possible
 Capacity to print out injectable entries | yes | no | With Reader Monad this is not possible
-A natural way to coding progression with reduced refactoring | yes | maybe | This is very subjective.
+A natural way to coding progression with reduced refactoring | yes | maybe | This is a very subjective and fuzzy claim.
 
 
 
