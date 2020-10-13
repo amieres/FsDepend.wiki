@@ -76,7 +76,7 @@ This form is more efficient because the injection happens only once. It also all
 
 Although the **Reader** Monad does not require to be used this way there is anyway a speed advantage to using it the same way:
 
-    let tryAcceptR() = reader
+    let tryAcceptR() = reader {
         let! connectionString   = connectionStringR
         let! capacity           = capacityR
         let! readReservations   = readReservationsR
@@ -103,11 +103,11 @@ To obtain the final version of a **Reader** monad function we need to declare a 
         interface IDbFuncs    with member __.ReadRsrv   p1 p2 = readReservations  p1 p2
                                    member __.CreateRsrv p1 p2 = createReservation p1 p2
 
-and then call `**Reader**.run` with an instance of that type:
+and then call `Reader.run` with an instance of that type:
 
     let tryAccept = 
         tryAcceptR()
-        |> **Reader**.run (Inject(
+        |> Reader.run (Inject(
                                 connectionString  = "Some connection"
                               , capacity          = 50 
                               , readReservations  = (fun _ _ -> []        ) 
