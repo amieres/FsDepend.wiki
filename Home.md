@@ -221,7 +221,7 @@ Note: In `dbFunctionsD` instead of a tuple, an anonymous record can also be used
 
 ### Printing the dependency list
 
-    tryAcceptD |> Depend.toString |> printfn "%s"
+    printfn "%O" tryAcceptD
 
 produces the following output:
 
@@ -229,7 +229,6 @@ produces the following output:
     FSI_0002+CommonDefs+DB.readReservations            <fun:getName2@382>
     FSI_0002+CommonDefs+Globals.capacity               100
     FSI_0002+CommonDefs+Globals.connectionString       "some connection string"
-    NoMore <fun:tryAcceptD@1241-4>
 
 One interesting thing to notice here is that even though `tryAcceptD` has `dbFunctionsD` as a dependency this one does not show in the list. Instead its dependents show. That means that as defined, `dbFunctionsD` cannot itself be injected.
 
@@ -256,7 +255,6 @@ us to also replace `dbFunctionsD`. Now when we print the dependencies it shows:
       (Some
          ("FSI_0004+CommonDefs+Globals.connectionString", "some connection string"),
        <fun:bindR@1813-9>)
-    NoMore <fun:tryAcceptD@2779-6>
 
 ## Generic functions
 
