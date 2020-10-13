@@ -120,7 +120,7 @@ With FsDepend we call `Depend.resolver` passing a list of only those elements th
     let tryAccept = 
         tryAcceptD
         |> Depend.resolver 
-            [   Depend.replace0 <@ Globals.capacity    @> 50 
+            [   Depend.replace0 <@ Globals.capacity     @> 50 
                 Depend.replace2 <@ DB.readReservations  @> (fun _ _ -> []        ) 
                 Depend.replace2 <@ DB.createReservation @> (fun _ r -> r.Quantity) 
             ]
