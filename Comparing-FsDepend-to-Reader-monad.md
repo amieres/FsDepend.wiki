@@ -1,4 +1,5 @@
-Most of the functionality that FsDepend can also be achieved using the Reader monad.
+Most of the functionality that FsDepend brings can also be achieved using the Reader monad.
+In the Samples folder there is a parallel implementation using Reader Monad for examples `Reservations1` thru `Reservations6` except for `Reservations4` which is not possible with Reader Monad.
 
 In the ReadMe I make some claims, lets compare them:
 
