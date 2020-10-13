@@ -140,3 +140,5 @@ produces:
 # Conclusions
 
 As you can see there are some, although not too many, stylistic differences between the 2 alternatives. Reader Monad requires some extra boiler plate, having to declare interfaces and injection types, but nothing too dramatic.
+
+In the end both options do the job well, it is up to the developer to choose which one they prefer.
