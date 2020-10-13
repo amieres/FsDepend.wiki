@@ -46,10 +46,10 @@ In FsDepend the dependencies are declared using a default value/implementation. 
     let createReservation (connectionString:string) (reservation:Reservation) : int = failwith "createReservation Not implemented"
 
 
-    let connectionStringD   = Depend.depend0 <@ Globals.connectionString  @>
-    let capacityD           = Depend.depend0 <@ Globals.capacity          @>
-    let readReservationsD   = Depend.depend2 <@ DB.readReservations       @>
-    let createReservationD  = Depend.depend2 <@ DB.createReservation      @>
+    let connectionStringD   = Depend.depend0 <@ connectionString  @>
+    let capacityD           = Depend.depend0 <@ capacity          @>
+    let readReservationsD   = Depend.depend2 <@ readReservations  @>
+    let createReservationD  = Depend.depend2 <@ createReservation @>
 
 ## Using Dependencies - FsDepend
 
