@@ -16,10 +16,10 @@ A natural way to coding progression with reduced refactoring | yes | ---| Typica
 ## Declaring dependencies - **Reader** Applicative
 
 There are some basic differences in how **Reader** monads are used.
-Although the use of `interface` is not strictly required as seen in example `**Reader**Comparison\Reservations1 - Simple Injection.fsx` 
+Although the use of `interface` is not strictly required as seen in example `ReaderComparison\Reservations1 - Simple Injection.fsx` 
 the result is too rigid to be practical, because it ties every function that uses the monad to an object that must implement all possible functionality whether it is used or not.
 
-Instead, the recommended way is using interfaces like demonstrated in `**Reader**Comparison\Reservation1a - Interface Injection.fsx` 
+Instead, the recommended way is using interfaces like demonstrated in `ReaderComparison\Reservation1a - Interface Injection.fsx` 
 which allows more flexibility because the injected object only needs to implement those interfaces that are truly used:
 
     type IConnString = abstract Get        : string
