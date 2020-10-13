@@ -13,8 +13,6 @@ A natural way to coding progression with reduced refactoring | yes | maybe | Thi
 
 # Differences between FsDepend and Reader Monad
 
-In order to be fast the Reader Monad is better used as Reader Applicative which means
-
 ## Declaring dependencies - Reader Applicative
 
 There are some basic differences in how Reader monads are used.
