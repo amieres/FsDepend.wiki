@@ -76,7 +76,7 @@ This form is more efficient because the injection happens only once. It also all
 
 Although the **Reader** Monad does not require to be used this way there is anyway a speed advantage to using it the same way:
 
-    let tryAcceptR() = **Reader** {
+    let tryAcceptR() = reader
         let! connectionString   = connectionStringR
         let! capacity           = capacityR
         let! readReservations   = readReservationsR
