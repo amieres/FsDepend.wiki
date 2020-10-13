@@ -125,6 +125,8 @@ With **FsDepend** we call `Depend.resolver` passing a list of only those element
                 Depend.replace2 <@ DB.createReservation @> (fun _ r -> r.Quantity) 
             ]
 
+Notice how `connectionString` is not replaced so the default value is used.
+
 ## Printing dependencies - **FsDepend**
 With **FsDepend** we can take a Depend object and list the dependencies:
 
