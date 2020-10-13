@@ -79,23 +79,52 @@ This form is more efficient because the injection happens only once. It also all
 
 Although the Reader Monad does not require to be used this way there is anyway a speed advantage to using it the same way:
 
-let tryAcceptR() = reader {
-    let! connectionString   = connectionStringR
-    let! capacity           = capacityR
-    let! readReservations   = readReservationsR
-    let! createReservation  = createReservationR
+    let tryAcceptR() = reader {
+        let! connectionString   = connectionStringR
+        let! capacity           = capacityR
+        let! readReservations   = readReservationsR
+        let! createReservation  = createReservationR
 
-    return
-        fun reservation ->
-            let reservedSeats =
-                readReservations connectionString reservation.Date |> List.sumBy (fun x -> x.Quantity)
-            if reservedSeats + reservation.Quantity <= capacity
-            then createReservation connectionString { reservation with IsAccepted = true } |> Some
-            else None
-}
+        return
+            fun reservation ->
+                let reservedSeats =
+                    readReservations connectionString reservation.Date |> List.sumBy (fun x -> x.Quantity)
+                if reservedSeats + reservation.Quantity <= capacity
+                then createReservation connectionString { reservation with IsAccepted = true } |> Some
+                else None
+    }
 
 Here `tryAcceptR` needs to be declared as a unit function (`let tryAcceptR() = ` instead of `let tryAcceptR =`) to avoid [Value Restriction Error](https://stackoverflow.com/search?q=Value+restriction+%5Bf%23%5D) or 
 its cousin [Invalid Forward Reference](https://stackoverflow.com/search?q=invalid+forward+reference+%5Bf%23%5D) which can be baffling.
 
 ## Injecting Dependencies - Reader Monad
-To obtain the final version of a Reader monad function
+To obtain the final version of a Reader monad function we need to declare a type that implements all the interfaces required:
+
+    type Inject(connectionString, capacity, readReservations, createReservation) =
+        interface IConnString with member __.Get              = connectionString       
+        interface ICapacity   with member __.Get              = capacity               
+        interface IDbFuncs    with member __.ReadRsrv   p1 p2 = readReservations  p1 p2
+                                   member __.CreateRsrv p1 p2 = createReservation p1 p2
+
+and then call `Reader.run` with an instance of that type:
+
+    let tryAccept = 
+        tryAcceptR()
+        |> Reader.run (Inject(
+                                connectionString  = "Some connection"
+                              , capacity          = 50 
+                              , readReservations  = (fun _ _ -> []        ) 
+                              , createReservation = (fun _ r -> r.Quantity) 
+                            ))
+
+## Injecting Dependencies - FsDepend
+With FsDepend we call `Depend.resolver` passing a list of only those elements that need to be replaced. Those not replaced will use the default values.
+
+    let tryAccept = 
+        tryAcceptD
+        |> Depend.resolver 
+            [   Depend.replace0 <@ Globals.capacity    @> 50 
+                Depend.replace2 <@ DB.readReservations  @> (fun _ _ -> []        ) 
+                Depend.replace2 <@ DB.createReservation @> (fun _ r -> r.Quantity) 
+            ]
+
