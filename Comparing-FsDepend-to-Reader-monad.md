@@ -1,0 +1,18 @@
+Most of the functionality that FsDepend can also be achieved using the Reader monad.
+
+In the ReadMe I make some claims, lets compare them:
+
+Claim | FsDepend | Reader monad | Explanation
+-------|--|--|--
+Simple and explicit injection definitions with defaults | yes | no  | With Reader Monad defaults are not possible, injection is always full
+Fast: functions are fully resolved and ready to be used | yes | yes | This is because of the applicative style of `let! ... let!`
+Selective, multilevel, partial and localized code injection  | yes | partial | With Reader Monad multilevel injection is not possible
+Capacity to print out injectable entries | yes | no | With Reader Monad this is not possible
+A natural way to coding progression with reduced refactoring | yes | maybe | This is very subjective.
+
+
+
+Differences
+-----------
+
+There are some basic differences.
