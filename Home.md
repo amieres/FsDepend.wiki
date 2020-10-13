@@ -16,7 +16,7 @@ Define injectable entries like this:
 
 Match the number of parameters in your function with the last digit in `Depend.depend#`.
 
-Reference them in your functions like this:
+Reference them in your functions like this, (from version 5.0 of F# `let! .. !and` will be available and preferable) :
 
     let myFunctionD = Depend.depend {
         let! connectionString   = connectionStringD
