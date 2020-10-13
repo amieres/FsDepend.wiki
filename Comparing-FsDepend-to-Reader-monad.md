@@ -133,6 +133,13 @@ With FsDepend we can take a Depend object and list the dependencies:
 
     printfn "%O" tryAcceptD
 
+produces:
+
+    FSI_0012.CommonDefs+DB.createReservation           <fun:getName2@39-2>
+    FSI_0012.CommonDefs+DB.readReservations            <fun:getName2@39-2>
+    FSI_0012.CommonDefs+Globals.capacity               100
+    FSI_0012.CommonDefs+Globals.connectionString       "some connection string"
+
 # Conclusions
 
 As you can see there are some, although not too many, stylistic differences between the 2 alternatives. Reader Monad requires some extra boiler plate, having to declare interfaces and injection types, but nothing too dramatic.
