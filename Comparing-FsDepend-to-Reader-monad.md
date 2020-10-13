@@ -128,3 +128,11 @@ With FsDepend we call `Depend.resolver` passing a list of only those elements th
                 Depend.replace2 <@ DB.createReservation @> (fun _ r -> r.Quantity) 
             ]
 
+## Printing dependencies - FsDepend
+With FsDepend we can take a Depend object and list the dependencies:
+
+    printfn "%O" tryAcceptD
+
+# Conclusions
+
+As you can see there are some, although not too many, stylistic differences between the 2 alternatives. Reader Monad requires some extra boiler plate, having to declare interfaces and injection types, but nothing too dramatic.
